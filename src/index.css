@@ -1,0 +1,281 @@
+@import "tailwindcss";
+
+/* DaisyUI plugin with dark theme */
+@plugin "daisyui" {
+  themes: dark --default;
+}
+
+/* Dota 2 Classic Theme Variables */
+:root {
+  --dota-red: #c23c2a;
+  --dota-red-dark: #8b2a1d;
+  --dota-red-light: #e74c3c;
+  --dota-crimson: #dc143c;
+  --dota-blood: #8b0000;
+  --dota-green: #40c057;
+  --dota-blue: #5c7cfa;
+  --dota-bg-dark: #0a0a0a;
+  --dota-bg-card: #111111;
+  --dota-border: #2a2a2a;
+  --dota-text: #e8e8e8;
+  --dota-text-muted: #888888;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--dota-bg-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--dota-border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--dota-red-dark);
+}
+
+/* Dota-style card with red accent */
+.dota-card {
+  background: linear-gradient(180deg, #151515 0%, #0a0a0a 100%);
+  border: 1px solid var(--dota-border);
+  border-radius: 0.375rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.dota-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--dota-red), transparent);
+}
+
+/* Dota glow effect */
+.dota-glow {
+  box-shadow: 0 0 20px rgba(194, 60, 42, 0.1);
+}
+
+.dota-glow-strong {
+  box-shadow: 0 0 30px rgba(194, 60, 42, 0.25);
+}
+
+/* Dota-style stat display */
+.dota-stat {
+  background: linear-gradient(180deg, #1a1a1a 0%, #111111 100%);
+  border: 1px solid var(--dota-border);
+  border-radius: 0.25rem;
+  padding: 0.75rem 1rem;
+}
+
+.dota-stat-value {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--dota-red);
+}
+
+/* Dota-style buttons */
+.dota-btn {
+  background: linear-gradient(180deg, #252525 0%, #1a1a1a 100%);
+  border: 1px solid var(--dota-border);
+  color: var(--dota-text);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: all 0.2s ease;
+}
+
+.dota-btn:hover {
+  background: linear-gradient(180deg, #2a2a2a 0%, #202020 100%);
+  border-color: var(--dota-red-dark);
+  box-shadow: 0 0 15px rgba(194, 60, 42, 0.2);
+}
+
+.dota-btn-primary {
+  background: linear-gradient(180deg, #c23c2a 0%, #8b2a1d 100%);
+  border: 1px solid var(--dota-red);
+  color: #ffffff;
+}
+
+.dota-btn-primary:hover {
+  background: linear-gradient(180deg, #d44a38 0%, #a33525 100%);
+  box-shadow: 0 0 20px rgba(194, 60, 42, 0.4);
+}
+
+/* Dota-style header */
+.dota-header {
+  background: linear-gradient(180deg, #151515 0%, #0a0a0a 100%);
+  border-bottom: 1px solid var(--dota-border);
+  position: relative;
+}
+
+.dota-header::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--dota-red), transparent);
+}
+
+/* Win (Radiant) style */
+.radiant-text {
+  color: var(--dota-green);
+  text-shadow: 0 0 8px rgba(64, 192, 87, 0.4);
+}
+
+/* Loss (Dire) style */
+.dire-text {
+  color: var(--dota-red-light);
+  text-shadow: 0 0 8px rgba(231, 76, 60, 0.4);
+}
+
+/* Red accent text (replacing gold-text) */
+.gold-text {
+  color: var(--dota-red);
+}
+
+/* Session timer glow */
+.session-active {
+  animation: pulse-red 2s ease-in-out infinite;
+}
+
+@keyframes pulse-red {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(194, 60, 42, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(194, 60, 42, 0.5);
+  }
+}
+
+/* Warning pulse for tilt */
+.tilt-warning {
+  animation: pulse-danger 1s ease-in-out infinite;
+}
+
+@keyframes pulse-danger {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(220, 20, 60, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(220, 20, 60, 0.7);
+  }
+}
+
+/* Chart container styles */
+.chart-container {
+  background: linear-gradient(135deg, #111111 0%, #0a0a0a 100%);
+  border: 1px solid var(--dota-border);
+  border-radius: 0.375rem;
+  padding: 1rem;
+}
+
+/* Pie chart custom styling */
+.recharts-pie-sector {
+  stroke: var(--dota-bg-dark);
+  stroke-width: 2;
+}
+
+/* Stats comparison borders */
+.stat-win {
+  border-left: 3px solid var(--dota-green);
+}
+
+.stat-loss {
+  border-left: 3px solid var(--dota-red-light);
+}
+
+/* Navbar Dota style */
+.dota-navbar {
+  background: linear-gradient(180deg, #131313 0%, #0a0a0a 100%);
+  border-bottom: 1px solid var(--dota-border);
+}
+
+.dota-navbar::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, var(--dota-red) 50%, transparent 100%);
+}
+
+/* Badge styles */
+.badge-radiant {
+  background: linear-gradient(135deg, #1a3d20 0%, #0d1f10 100%);
+  border: 1px solid var(--dota-green);
+  color: var(--dota-green);
+}
+
+.badge-dire {
+  background: linear-gradient(135deg, #3d1a1a 0%, #1f0d0d 100%);
+  border: 1px solid var(--dota-red-light);
+  color: var(--dota-red-light);
+}
+
+/* MMR display */
+.mmr-display {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 2rem;
+  color: var(--dota-text);
+  text-shadow: 0 0 10px rgba(194, 60, 42, 0.3);
+}
+
+/* Hero frame style */
+.hero-frame {
+  border: 2px solid var(--dota-border);
+  border-radius: 0.25rem;
+  background: linear-gradient(135deg, #1a1a1a 0%, #111111 100%);
+}
+
+.hero-frame:hover {
+  border-color: var(--dota-red);
+  box-shadow: 0 0 15px rgba(194, 60, 42, 0.3);
+}
+
+/* Input fields */
+input, textarea, select {
+  background: #0a0a0a !important;
+  border-color: var(--dota-border) !important;
+}
+
+input:focus, textarea:focus, select:focus {
+  border-color: var(--dota-red) !important;
+  box-shadow: 0 0 0 2px rgba(194, 60, 42, 0.2) !important;
+}
+
+/* Table styling */
+table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+th {
+  color: var(--dota-text-muted);
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+}
+
+/* Progress bars */
+progress::-webkit-progress-bar {
+  background: var(--dota-bg-card);
+  border-radius: 0.25rem;
+}
+
+progress::-webkit-progress-value {
+  background: linear-gradient(90deg, var(--dota-red-dark), var(--dota-red));
+  border-radius: 0.25rem;
+}
